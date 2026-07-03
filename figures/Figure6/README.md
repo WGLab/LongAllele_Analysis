@@ -1,4 +1,4 @@
-# Figure 6 — Alzheimer's disease case study (folder: Figure6)
+# Figure 6 — Alzheimer's disease case study
 
 Reproduces Figure 6: LongAllele applied to an Alzheimer's disease cohort
 (Discovery long-read donors plus ENCODE PacBio/ONT samples), with a CTSH
