@@ -25,3 +25,6 @@ figures/Figure5/data/humanbrain/longallele/**/*.csv
 figures/Figure5/data/gwas/*.tsv
 figures/Figure5/data/shet/*.tsv
 figures/Figure5/data/brain_snv_gnomad_annotated.tsv
+figures/Figure_ad/data/ad/**/*.csv
+figures/Figure_ad/data/encode_ad/**/*.csv
+figures/Figure_ad/data/figures/
