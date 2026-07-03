@@ -1,4 +1,4 @@
-# Figure 6 — Alzheimer's disease case study (folder: Figure_ad)
+# Figure 6 — Alzheimer's disease case study (folder: Figure6)
 
 Reproduces Figure 6: LongAllele applied to an Alzheimer's disease cohort
 (Discovery long-read donors plus ENCODE PacBio/ONT samples), with a CTSH
@@ -15,20 +15,20 @@ allele-specific-expression case study and an RBM23 isoform-switching case study.
 Rscript run.R
 ```
 
-This writes `figure_ad_main.pdf` to this folder.
+This writes `figure6_main.pdf` to this folder.
 
 ## Layout
 
 | File | Role |
 |------|------|
 | `setup.R` | Shared data layer: loads per-donor tables, GTF, and BAMs; the only file each panel sources. |
-| `assemble_figure_ad.R` | Runs each panel script and assembles the final figure. |
+| `assemble_figure6.R` | Runs each panel script and assembles the final figure. |
 | `panel_*.R` | Individual panels (also runnable standalone). |
 | `run.R` | Driver: decompresses the inputs under `data/` and runs the assembler. |
 | `data/` | Inputs (see below). |
 
 `run.R` is the entry point; run it rather than the analysis scripts directly.
-`setup.R` caches intermediate results under `data/figures/Figure_ad/.setup_cache/`
+`setup.R` caches intermediate results under `data/figures/Figure6/.setup_cache/`
 on first run (delete it to force a rebuild).
 
 ## Data

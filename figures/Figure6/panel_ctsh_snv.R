@@ -1,4 +1,4 @@
-## Figure_ad — panel_ctsh_snv.R  (PANEL C: CTSH per-donor SNV positional)
+## Figure6 — panel_ctsh_snv.R  (PANEL C: CTSH per-donor SNV positional)
 ##                                                  2026-05-30
 ##
 ## Sources ONLY setup.R. Migrated from ctsh/ctsh_panel_b_snv.R v8.

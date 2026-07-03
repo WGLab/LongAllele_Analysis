@@ -1,4 +1,4 @@
-## Figure_ad — panel_ase_astu_forest.R  (Panel b, 2026-06-01)
+## Figure6 — panel_ase_astu_forest.R  (Panel b, 2026-06-01)
 ##
 ## ASE-vs-ASTU cohort-divergence odds ratio + 95% CI per cohort, drawn in the SAME
 ## forest language as panel a (cohort_cascade): COHORT_COLORS, geom_pointrange,

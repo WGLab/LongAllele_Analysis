@@ -1,4 +1,4 @@
-## Figure_ad — panel_cohort_cascade.R  (panel a: cohort-level enrichment)
+## Figure6 — panel_cohort_cascade.R  (panel a: cohort-level enrichment)
 ##                                                  2026-05-29
 ##
 ## Sources ONLY setup.R. Forest plot of AD/C gene-count ratio along the

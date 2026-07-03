@@ -1,4 +1,4 @@
-## Figure_ad — panel_ctsh_ase.R  (PANEL B: CTSH gene-level ASE, eQTL showcase)
+## Figure6 — panel_ctsh_ase.R  (PANEL B: CTSH gene-level ASE, eQTL showcase)
 ##                                                  2026-05-29
 ##
 ## Sources ONLY setup.R. All data manipulation lives there; this script

@@ -1,4 +1,4 @@
-## Figure_ad — assemble_figure_ad.R   (master assembly, 2026-06-01)
+## Figure6 — assemble_figure6.R   (master assembly, 2026-06-01)
 ##
 ## One composite AD allele-specific-QTL figure:
 ##   ┌────────────┬─────────────────────────┐
@@ -17,7 +17,7 @@
 
 suppressPackageStartupMessages({ library(ggplot2); library(cowplot); library(patchwork) })
 DIR <- normalizePath(".")
-OUT <- file.path(DIR, "figure_ad_main.pdf")
+OUT <- file.path(DIR, "figure6_main.pdf")
 
 .env <- function(script) {
   e <- new.env(parent = globalenv())

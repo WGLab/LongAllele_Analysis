@@ -1,4 +1,4 @@
-## Figure_ad — setup.R  (shared data-manipulation layer)
+## Figure6 — setup.R  (shared data-manipulation layer)
 ##                                                  2026-05-29
 ##
 ## RULE (sister 5-29): the AD-section figure is ONE multi-panel figure.
@@ -20,7 +20,7 @@ suppressPackageStartupMessages({
 })
 
 ROOT     <- "data"
-OUT_DIR  <- file.path(ROOT, "figures/Figure_ad")
+OUT_DIR  <- file.path(ROOT, "figures/Figure6")
 SCAN_DIR <- file.path(ROOT, "research/ad_differential_allelic/tier5_case_study_scan")
 
 # ----- Raw LongAllele output roots -----
@@ -71,7 +71,7 @@ summary_path <- function(sample, platform) {
 # was computed from). On load, if the current inputs' fingerprint matches, the
 # cached value is reused; any input edit (mtime change) or donor-set change forces
 # a recompute + rewrite. Delete .setup_cache/ to force a full rebuild.
-.FIG_AD_CACHE <- file.path(ROOT, "figures/Figure_ad/.setup_cache")
+.FIG_AD_CACHE <- file.path(ROOT, "figures/Figure6/.setup_cache")
 dir.create(.FIG_AD_CACHE, showWarnings = FALSE, recursive = TRUE)
 .input_stamp <- function(paths) {
   paths <- paths[!is.na(paths) & file.exists(paths)]

@@ -1,4 +1,4 @@
-## Figure_ad — panel_rbm23_astu_isoform.R  (RBM23 ASTU, ISOFORM-level stack)
+## Figure6 — panel_rbm23_astu_isoform.R  (RBM23 ASTU, ISOFORM-level stack)
 ##                                                  2026-05-30
 ##
 ## Sources ONLY setup.R. Visual = Figure 7 panel b convention (APIP ASTU stack):

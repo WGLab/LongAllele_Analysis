@@ -1,4 +1,4 @@
-## Figure_ad — panel_rbm23_coverage.R  (RBM23 hap-resolved coverage, full gene)
+## Figure6 — panel_rbm23_coverage.R  (RBM23 hap-resolved coverage, full gene)
 ##                                                  2026-05-30
 ##
 ## Sources ONLY setup.R (donor meta) — coverage recomputed from raw hap-split

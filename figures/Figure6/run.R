@@ -1,10 +1,10 @@
-# run.R — reproduce Figure 6 (AD case study; folder name Figure_ad).
+# run.R — reproduce Figure 6 (AD case study; folder name Figure6).
 #
 # Decompresses the bundled inputs under data/ (stored gzipped to keep the repo
 # small), then runs the assembler, which sources setup.R and each panel script.
 #
 # Usage:  Rscript run.R
-# Output: figure_ad_main.pdf in this folder.
+# Output: figure6_main.pdf in this folder.
 
 self <- sub("--file=", "", commandArgs(FALSE)[grepl("--file=", commandArgs(FALSE))][1])
 setwd(dirname(normalizePath(self)))
@@ -26,5 +26,5 @@ for (gz in gz_files) {
   close(ic); close(oc)
 }
 
-source("assemble_figure_ad.R")
-message("Done. Figure written to: ", file.path(getwd(), "figure_ad_main.pdf"))
+source("assemble_figure6.R")
+message("Done. Figure written to: ", file.path(getwd(), "figure6_main.pdf"))
