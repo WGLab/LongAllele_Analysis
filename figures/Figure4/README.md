@@ -20,30 +20,6 @@ Rscript dyrk4_sashimi.R    # -> dyrk4_sashimi.pdf
 Rscript clu_sashimi.R      # -> clu_sashimi.pdf
 ```
 
-## Layout
-
-| File | Role |
-|------|------|
-| `setup.R` | Loads the per-sample tables, coordinates, and GTF; shared config. |
-| `Figure4.R` | Builds every panel and assembles the figure. |
-| `clu_sashimi.R`, `dyrk4_sashimi.R` | Haplotype-split sashimi panels (also provide helper functions reused by `Figure4.R`). |
-| `run.R` | Driver: decompresses the inputs under `data/` and runs the analysis. |
-| `data/` | PBMC inputs (see below). |
-
-`run.R` is the entry point; run it rather than the analysis scripts directly.
-
-## Data
-
-`data/pbmc/` holds the two samples' downstream tables (SNV, event, isoform, and
-summary statistics), the case-study haplotype-split BAMs, and the SCOTCH GTF
-annotation. `data/coordinates/` holds the SCOTCH UMAP coordinates, and
-`data/ct_direction_gene_deltas_pbmc.csv` holds the per-cell-type direction
-summary.
-
-Inputs are stored gzipped and decompressed on first run by `run.R`. The GTF is
-subset to the case-study genes (DYRK4, CLU) that the figure queries. Decompressed
-copies are regenerated as needed and are not tracked.
-
 ## Requirements
 
 R (>= 4.0) with CRAN packages `data.table`, `dplyr`, `tidyr`, `stringr`,
