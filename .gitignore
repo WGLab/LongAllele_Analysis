@@ -21,3 +21,7 @@ figures/Figure4/data/pbmc/**/snv_hap_map.csv
 figures/Figure4/data/pbmc/**/summary_statistics.csv
 figures/Figure4/data/pbmc/**/isoform_agg.csv
 figures/Figure4/data/pbmc/**/ct_*_isoform_agg.csv
+figures/Figure5/data/humanbrain/longallele/**/*.csv
+figures/Figure5/data/gwas/*.tsv
+figures/Figure5/data/shet/*.tsv
+figures/Figure5/data/brain_snv_gnomad_annotated.tsv

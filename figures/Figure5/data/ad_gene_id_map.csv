@@ -1,0 +1,82 @@
+ensg_id,gene_symbol,tier,pathway
+ENSG00000186868,MAPT,1,Tau biology
+ENSG00000142192,APP,1,Amyloid processing
+ENSG00000136717,BIN1,1,Endocytosis / tau
+ENSG00000105383,CD33,1,Microglial phagocytosis
+ENSG00000095970,TREM2,1,Microglial innate immunity
+ENSG00000120885,CLU,1,Abeta clearance / complement
+ENSG00000073921,PICALM,1,Endocytosis / Abeta clearance
+ENSG00000203710,CR1,1,Complement / innate immunity
+ENSG00000130203,APOE,1,Lipid metabolism / Abeta clearance
+ENSG00000137642,SORL1,1,Endolysosomal / APP sorting
+ENSG00000064687,ABCA7,1,Lipid metabolism / phagocytosis
+ENSG00000149187,CELF1,1,RNA splicing regulation
+ENSG00000066336,SPI1,1,Microglial transcription factor
+ENSG00000030582,GRN,1,Lysosomal / neuroinflammation
+ENSG00000151150,ANK3,1,Axonal organization
+ENSG00000134243,SORT1,1,Endolysosomal trafficking
+ENSG00000168918,INPP5D,1,Microglial innate immunity
+ENSG00000085514,PILRA,1,Microglial activation
+ENSG00000080815,PSEN1,1,Gamma-secretase
+ENSG00000143801,PSEN2,1,Gamma-secretase
+ENSG00000137845,ADAM10,1,Alpha-secretase
+ENSG00000151694,ADAM17,1,APP/TREM2 shedding
+ENSG00000120899,PTK2B,1,Tau phosphorylation / calcium
+ENSG00000130204,TOMM40,1,Mitochondrial import
+ENSG00000174469,CNTNAP2,1,Synaptic / neuronal
+ENSG00000185811,IKZF1,1,Immune transcription factor
+ENSG00000196549,MME,1,Abeta degradation
+ENSG00000159640,ACE,1,Abeta degradation
+ENSG00000196126,HLA-DRB1,1,Immune MHC class II
+ENSG00000188157,AGRN,1,Synaptic
+ENSG00000131042,LILRB2,1,Microglial innate immunity
+ENSG00000146648,EGFR,1,Receptor tyrosine kinase
+ENSG00000197943,PLCG2,2,Microglial signaling
+ENSG00000108819,ABI3,2,Microglial innate immunity
+ENSG00000163589,MS4A6A,2,Microglial signaling
+ENSG00000110079,MS4A4A,2,Microglial signaling
+ENSG00000146904,EPHA1,2,Immune / angiogenesis
+ENSG00000198087,CD2AP,2,Endocytosis / cell adhesion
+ENSG00000081189,MEF2C,2,Transcription / neuronal survival
+ENSG00000073712,FERMT2,2,Cell adhesion / APP metabolism
+ENSG00000145284,CASS4,2,Cytoskeletal / immune
+ENSG00000100599,RIN3,2,Endosomal trafficking
+ENSG00000138613,APH1B,2,Gamma-secretase
+ENSG00000106460,TMEM106B,2,Lysosomal / FTD
+ENSG00000108554,TSPAN14,2,ADAM10 regulation
+ENSG00000166924,NYAP1,2,Neuronal PI3K signaling
+ENSG00000186153,WWOX,2,Tumor suppressor / tau
+ENSG00000206053,NME8,2,Ciliary function
+ENSG00000078487,ZCWPW1,2,Epigenetic regulation
+ENSG00000046604,DSG2,2,Cell adhesion
+ENSG00000105953,PLD3,2,Endolysosomal
+ENSG00000168824,SNX1,2,Endosomal sorting
+ENSG00000167716,WDR81,2,Endolysosomal regulation
+ENSG00000103811,CTSH,2,Lysosomal protease
+ENSG00000127415,IDUA,2,Lysosomal hydrolase
+ENSG00000164733,CTSB,2,Beta-secretase
+ENSG00000153814,JAZF1,2,Lipid metabolism
+ENSG00000169714,OTULIN,2,NF-kB / LUBAC
+ENSG00000179526,SHARPIN,2,NF-kB / LUBAC
+ENSG00000125826,RBCK1,2,NF-kB / LUBAC
+ENSG00000145901,TNIP1,2,NF-kB negative regulator
+ENSG00000168421,RHOH,2,Microglial immune signaling
+ENSG00000095585,BLNK,2,B-cell / microglial signaling
+ENSG00000161640,SIGLEC11,2,Microglial phagocytosis
+ENSG00000165548,LIME1,2,T-cell / microglial signaling
+ENSG00000149927,DOC2A,2,Synaptic / APP metabolism
+ENSG00000003147,ICA1,2,Synaptic / APP metabolism
+ENSG00000145491,DGKQ,2,Lipid signaling
+ENSG00000071051,NCK2,2,Microglial cytoskeletal
+ENSG00000198369,SPRED2,2,MAPK signaling
+ENSG00000178573,MAF,2,Microglial transcription factor
+ENSG00000165029,ABCA1,2,Cholesterol efflux
+ENSG00000137073,PLEKHA1,2,PI signaling
+ENSG00000105088,WDR91,2,Endosomal maturation
+ENSG00000138436,SPPL2A,2,Gamma-secretase-like
+ENSG00000158859,ADAMTS4,2,ECM / Abeta clearance
+ENSG00000158869,FCER1G,2,Microglial Fc receptor
+ENSG00000161929,SCIMP,2,Microglial signaling
+ENSG00000148429,USP6NL,2,Endosomal trafficking
+ENSG00000002587,HS3ST1,2,Heparan sulfate
+ENSG00000109193,CLNK,2,Immune signaling
