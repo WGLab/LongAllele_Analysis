@@ -1,45 +1,37 @@
 # LongAllele_Analysis
 
-Reproducible analysis code for **LongAllele**.
-This repository contains the scripts that reproduce the figures and quantitative
-results in the paper, together with the processed inputs (or pointers to them)
-each script needs.
+Code to reproduce the analyses and figures of **LongAllele**:
 
-- **Method / pipeline code** lives in the main package: [WGLab/LongAllele](https://github.com/WGLab/LongAllele).
-- **This repo** is the analysis/figure-reproduction layer only.
+> Xu Z, Wang K. *LongAllele: a joint inference framework for allele-specific analysis on long-read bulk and single-cell RNA sequencing.* bioRxiv 2026. <https://www.biorxiv.org/content/10.64898/2026.05.05.722992v2>
 
-## Structure
+Method / pipeline code lives in the main package: [WGLab/LongAllele](https://github.com/WGLab/LongAllele).
 
-```
-LongAllele_Analysis/
-├── figures/            # one folder per main figure — script(s) + inputs to reproduce it
-│   ├── Figure1/
-│   ├── Figure2/
-│   └── ...
-├── supplementary/      # supplementary figure/table reproduction (optional)
-├── data/               # processed inputs the scripts read (or a MANIFEST pointing to them)
-└── env/                # R sessionInfo() / package versions for reproducibility
-```
+## Reproducing
 
-> _Scaffold — folders are populated as each figure's code is cleaned and ported
-> from the working repo (`sc_ase/figures/FigureN/`). Status tracked in
-> `sc_ase/OFFICE_MAP.md` §Revision._
-
-## Reproducing a figure
-
-Each `figures/FigureN/` folder is self-contained: a README naming the panels,
-the script(s) to run, and the input files (or a pointer to where to fetch them).
+Each `figures/FigureN/` folder is self-contained — its `data/` holds the inputs
+and `run.R` regenerates the figure:
 
 ```bash
 cd figures/Figure2
-Rscript reproduce_figure2.R      # example — see per-figure README
+Rscript run.R
 ```
 
-## Dependencies
-
-R (see `env/` for exact package versions). Install listed CRAN/Bioconductor
-packages before running.
+See each folder's `README.md` for the panels it produces and the required R packages.
 
 ## Citation
 
-If you use this code, please cite the LongAllele paper (see the main repository).
+If you use this code, please cite:
+
+> Xu Z, Wang K. LongAllele: a joint inference framework for allele-specific analysis on long-read bulk and single-cell RNA sequencing. *bioRxiv* 2026. https://doi.org/10.64898/2026.05.05.722992
+
+```bibtex
+@article{longallele2026,
+  title   = {LongAllele: a joint inference framework for allele-specific
+             analysis on long-read bulk and single-cell RNA sequencing},
+  author  = {Xu, Zhuoran and Wang, Kai},
+  journal = {bioRxiv},
+  year    = {2026},
+  doi     = {10.64898/2026.05.05.722992},
+  url     = {https://www.biorxiv.org/content/10.64898/2026.05.05.722992v2}
+}
+```
