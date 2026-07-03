@@ -1,6 +1,6 @@
 # LongAllele_Analysis
 
-Reproducible analysis code for **LongAllele** (Xu et al., Nature Methods).
+Reproducible analysis code for **LongAllele**.
 This repository contains the scripts that reproduce the figures and quantitative
 results in the paper, together with the processed inputs (or pointers to them)
 each script needs.
