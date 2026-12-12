@@ -1,0 +1,570 @@
+# Simulation pipeline configuration — single source of truth for every design §5
+# parameter (simulation_design.md v2.2) + roadmap-mandated constants (ROADMAP.md).
+# Changing a ratified parameter means editing THIS file, never stage code.
+
+meta:
+  design_version: "v2.2"
+  roadmap_revision: 3
+  master_seed: 45   # replicate seed — see seed_ratification
+  seed_ratification: \"trap-calibration replicate (老板 2026-09-08 「在陷阱数据设置cutoff」; yuyu option-甲 ruling same day)\"
+
+runs:                                  # D7 naming; alpha_A truth per run (§2.3)
+  a10:   {alpha_A: 0.10, astu_effects: assigned}
+  a30:   {alpha_A: 0.30, astu_effects: assigned}
+  a50:   {alpha_A: 0.50, astu_effects: assigned}
+  dnull: {alpha_A: 0.50, astu_effects: zero}   # p^A=p^B=p_g, delta=0 (Codex-R2 B2)
+
+cells:
+  n_per_run: 5000                      # 老板 2026-08-30 (verbatim): "5000个细胞呢,
+                                       # 两个ct正好10000个。这样好听" and, on whether
+                                       # to pilot it first: "暂时不需要小 pilot。估算
+                                       # 就可以".
+                                       #
+                                       # WHY, and it is not about depth. At 267
+                                       # reads/cell the per-gene phasable median
+                                       # fell to 134 (from 1859) -- the genes are
+                                       # still there (88% over the threshold) but
+                                       # each carries ~14x less information, and
+                                       # the largest ASTU tier sits at ~1.4 SE,
+                                       # which flattens the power curve until it
+                                       # cannot separate methods. 267 is the real
+                                       # per-cell depth; what was unreal was the
+                                       # experiment size -- 2000 cells is a third
+                                       # of the reference experiments (5701 s7 /
+                                       # 8226 s8). At 5000: phasable median 310,
+                                       # 96% over threshold, ~2.1 SE. 6000 buys
+                                       # almost nothing more (same 96%, ~2.4 SE).
+                                       # (yuyu's estimate, NOT a measurement --
+                                       # 老板 decided against a pilot. The real
+                                       # detectable counts must be checked once
+                                       # the run lands; snow tracks that as
+                                       # "pending, not verified".)
+                                       #
+                                       # 老板 had rejected "more cells" earlier
+                                       # the same day because the BAMs would be
+                                       # too large -- correct at 4000 reads/cell.
+                                       # The rejection expired when the depth
+                                       # dropped, and yuyu's note is worth
+                                       # keeping: we routinely re-scan retired
+                                       # CONCLUSIONS and almost never re-scan
+                                       # retired REJECTIONS, which go stale the
+                                       # same way. Total is still 6.0x below the
+                                       # original plan (1.33M vs 8.00M reads per
+                                       # panel per run).
+  # D9: barcode whitelist partitioned per run (disjoint across runs).
+  # No change needed for 5000: the per-run barcode block is 10^6 and the capacity
+  # assertion in s04.make_barcodes is 4^16 > (run_index+1)*10^6, so 5000 is three
+  # orders inside it. Listed here because it was on the change list and the
+  # answer "nothing to do" is only useful if the reason is written down.
+  barcode_length: 16
+
+panels:                                # D10/D11 (design 第八/十轮)
+  mode: natural                        # ⭐ KNOB (老板 2026-08-30, verbatim):
+                                       #   "我觉得不需要删。可以加 argument，if
+                                       #    panel=r 这种。…我是觉得可以做成旋钮。"
+                                       #   "实际上就不需要人为构造 isoform 了。
+                                       #    是啥就是啥。"
+                                       # paired  = the F/P arms: Panel-F zeroes
+                                       #           every isoform without a
+                                       #           marker, Panel-P block-scales
+                                       #           to an assigned unphasable
+                                       #           mass. Two rows per gene.
+                                       # natural = one arm, `R`: the real
+                                       #           composition copied, nothing
+                                       #           zeroed and nothing scaled.
+                                       #           Phasability is observed, not
+                                       #           set. One row per gene.
+                                       # REQUIRED, no default. This key decides
+                                       # which benchmark is being built, and a
+                                       # run that fell into a mode cannot be
+                                       # told afterwards from one that chose it.
+  target_per_panel: 1000               # 老板 2026-08-30 (verbatim):
+                                       #   "现在不是 996 个了。没有格子。1000 个。"
+                                       # The cells are gone with the stratified
+                                       # sampler, and 996 existed only because of
+                                       # them.
+                                       #
+                                       # RETIRED RATIONALE, kept because someone
+                                       # will find the number 996 in the older
+                                       # artifacts and need to know why it was
+                                       # not 1000. Until 2026-08-30 this read:
+                                       #   "= 83 x 12 cells. Deliberately not
+                                       #    1000: equal allocation cannot reach
+                                       #    1000 over 12 cells, and asking for it
+                                       #    leaves a remainder of 4 that the
+                                       #    proportional rule rounds away to zero
+                                       #    -- delivering 997 with no step that
+                                       #    says so."
+                                       # Every word of that was true OF THE
+                                       # EQUAL-QUOTA DESIGN. It is not deleted,
+                                       # because a reason that stops applying is
+                                       # not a reason that was wrong -- and left
+                                       # in place unmarked it would have told the
+                                       # next reader to go back to 996.
+                                       #
+                                       # ⚠️ Under genes.sampling=stratified this
+                                       # still has to divide by the 12 cells. The
+                                       # paired artifact on the server was built
+                                       # at 996 and its digest belongs to that
+                                       # value; the regression test states 996
+                                       # itself rather than reading it here, so
+                                       # this key can move without making that
+                                       # artifact unreproducible.
+  min_per_stratum: 83                  # equal allocation per (snv x depth) cell
+                                       # (老板 8-29 approved yuyu's spec, design
+                                       # §4 F1). 12 cells x 83 = 996; the
+                                       # remaining 4 fall out of the existing
+                                       # proportional rule. Equal rather than
+                                       # proportional because the cell is the
+                                       # reporting unit, so this maximises the
+                                       # precision of the thinnest one; the cost
+                                       # is that pooled numbers describe a
+                                       # balanced design, not the candidate pool.
+                                       # NOTE: pinned together with
+                                       # genes.min_reads_floor -- the floor
+                                       # defines the pool the depth terciles are
+                                       # cut on, so changing one changes the
+                                       # strata this quota is allocated over.
+  # §4 F2: the P version's BASELINE unphasable mass is assigned, not observed.
+  # Uniform so the phasable-fraction axis has power over its whole range -- it
+  # is a design choice, not the real distribution (real: median 0.244). Bounds
+  # are symmetric (老板 8-29): below 0.1 the P version is indistinguishable from
+  # F; above 0.9 the median gene keeps ~5 phasable reads, too few to carry
+  # anything.
+  unphasable_frac_uniform: [0.1, 0.9]
+
+  # second-level stratification within each panel (§3)
+  snv_density_bins: [1, 2, "3-5", "6+"]
+  depth_terciles: empirical            # from HG002 per-gene depth distribution
+
+genes:
+  min_isoform_expr_frac: 0.10          # 老板 2026-08-30 (verbatim):
+                                       #   "大于等于两个 snv 不是在 annotation 上找。
+                                       #    是 expr isoform"
+                                       #   "如果就只存在 rarely exp isoform 上没用。
+                                       #    isoform 至少 10%"
+                                       # An isoform must carry at least this
+                                       # share of its gene before its markers
+                                       # count toward eligibility. Two separate
+                                       # corrections, both load-bearing: markers
+                                       # on an isoform this sample does not
+                                       # transcribe cannot phase anything, and
+                                       # markers on one transcribed at 1% are
+                                       # reachable in principle and never read
+                                       # in practice.
+                                       # natural arm only -- the paired arm's
+                                       # criterion is about the covering /
+                                       # uncovered split it manufactures.
+  min_markers_natural: 2               # 老板: >= 2 SNV, counted over the union
+                                       # on those isoforms (not the sum: two
+                                       # isoforms carrying "1" may carry the
+                                       # same one).
+  sampling: random                     # ⭐ KNOB. stratified = equal quota over
+                                       # (SNV density x depth), which is what
+                                       # protects the sparse and shallow cells.
+                                       # random = uniform over the eligible
+                                       # pool, no per-cell floor.
+                                       # ⚠️ The equal quota is not neutral: it
+                                       # lifts the sparse strata, so the sampled
+                                       # median SNV/gene comes out BELOW the
+                                       # pool's (2.5 vs 3.0 on 2026-08-30) and
+                                       # that gap took a day to trace, because
+                                       # it looks exactly like losing markers.
+                                       # Under `random` the sample's density
+                                       # matches the pool's by construction.
+                                       # REQUIRED, no default.
+  exclude_above_quantile: 0.95         # candidates above this quantile of
+                                       # n_g_real (taken on the candidate pool)
+                                       # are EXCLUDED, not capped (老板
+                                       # 2026-08-30: "sample gene 的时候不选 95
+                                       # quantile 以上的"). Capping put a gene in
+                                       # the panel carrying a fabricated n_g and
+                                       # gave the sim a depth shape the real data
+                                       # does not have, which is why per-cell and
+                                       # per-gene could not align at once.
+                                       # Cost, and it goes in Methods: the
+                                       # benchmark does not cover the top 5%
+                                       # expressing genes — the EASIEST ones.
+  min_reads_floor: 20                  # n_g >= 20 candidate floor (§3)
+  isoform_collapse_min_frac: 0.10      # <10% collapse rule, oracle K' 同口径 (§2.7)
+
+astu:                                  # §2.4 (v2.2 logit injection)
+  effect_tiers: [0.0, 0.05, 0.25, 0.5]
+  tier_fractions: [0.25, 0.25, 0.25, 0.25]   # gene share per tier (equal split —
+                                       # design 未定版, 待鱼鱼晨审; 与 effect_tiers 对位)
+  sign_randomization: true             # s_g ~ {-1,+1} equal prob (Codex #6)
+
+cell_noise:                            # §2.2-2.4 (all PBMC-calibrated, per-donor 取中)
+  rho_halfnormal_sigma: 0.035          # ASE dispersion rho_g ~ |N(0, sigma^2)| (第六轮)
+  c0: 63                               # ASTU Dirichlet concentration
+  phi: 1.0                             # gene-cell NB dispersion (第七轮)
+  lc_pooling: pooled                   # snow #2: ℓ_c draws POOL both donors (s7+s8;
+                                       # medians ~4400/3580 → pooled is wider than
+                                       # either single donor). The S6b gate reference
+                                       # MUST use the same口径. Explicitly pinned —
+                                       # switch to a single donor only via design
+                                       # re-ratification (v2.2 决策日志待补记).
+  lc_empirical_files:                  # per-cell library sizes (empirical draws;
+    - "revision/results/sim_parameters/lc_per_cell_sample7.csv"
+    - "revision/results/sim_parameters/lc_per_cell_sample8.csv"
+  lc_column: total_counts              # column holding per-cell totals
+
+depth:
+  ng_empirical_file: null              # HG005 per-gene counts (server pre-work; 待师兄)
+  scaling_target_reads_per_cell: 197   # PBMC reads per cell over the LANDED gene
+                                       # set. Re-measured 2026-08-30 evening on
+                                       # the NEW gene set (random sample, >=2
+                                       # distinct markers on isoforms carrying
+                                       # >=10% of the gene, 95th-pct coverage
+                                       # cap -- 老板 8-30 终版简化).
+                                       # baizhantang, PBMC s7+s8 pooled over the
+                                       # landed 1000-gene list (md5 5fb32b07...):
+                                       # s7 204 / s8 195 / pooled 197.
+                                       #
+                                       # 267 (retired) was measured on the OLD
+                                       # paired_v2 set (md5 408c4a82..., 996
+                                       # genes, s7 274 / s8 264 / pooled 267).
+                                       # This number is BOUND TO A GENE SET:
+                                       # change the sampling, re-measure it.
+                                       #
+                                       # Retired, none of them usable: 4000 /
+                                       # 1000 / 450 -- each was computed over a
+                                       # denominator that later turned out to be
+                                       # the wrong one. 450 -> 267 is ~40% and
+                                       # that difference IS the top-5%-expression
+                                       # genes coming out of the pool (they carry
+                                       # 83% of the reads); it is not a change of
+                                       # calibration method.
+                                       #
+                                       # 老板 2026-08-30 (verbatim, relayed by yuyu):
+                                       #   "差不多不是分毫不差"
+                                       # i.e. this is an order-of-magnitude match.
+                                       # Do NOT open another calibration round to
+                                       # chase an exact hit.
+                                       #
+                                       # This key was null between 12:50 and
+                                       # 13:30 on purpose (小雪/yuyu): while the
+                                       # value is unmeasured or unratified, s04
+                                       # cannot tell it apart from a stale one,
+                                       # so it must refuse to run rather than
+                                       # calibrate against it. If this number is
+                                       # ever invalidated again, set it back to
+                                       # null -- do not leave the old value in
+                                       # place with a comment warning about it.
+                                       #
+                                       # Landed together with it (yuyu's list):
+                                       # both configs, the _SERIAL_BITS molecule
+                                       # figure in s05_realize_reads.py, design
+                                       # §2.2, design §F1 current row.
+  # n_g source = HG005 real lrRNA-seq per-gene counts (第十二轮)
+  scaling_factor: null                 # calibrated at S4 runtime; recorded in provenance
+
+s05_door:                              # 门的判据 (老板 2026-08-29「加一个 s05door」)
+  # 归属拆开写, 不整条删 PROVISIONAL —— 「一侧改了、另一侧描述它的话没跟着改」
+  # 是这两天反复出现的那一族 (小熊 8-30 drna preset 同款)。
+  min_verify_rate: 0.99                # ✅ RATIFIED @yuyu 2026-08-30 (展堂报的
+                                       # 验收线); emitted / requested 的下限
+  max_run_spread: 1.05                 # ✅ RATIFIED @yuyu 2026-08-30, 且口径已
+                                       # 改: 【组内】比【率】——
+                                       #   · 组内: 按 platform 分组比, 不跨平台
+                                       #     (ONT 两 panel / PacBio 仅 F, 规模差
+                                       #     ≈2 是设计; 跨平台比会 8/8 全红 ——
+                                       #     必然误报, 小熊 8-29 在跑之前算出来的)
+                                       #   · 比率非计数: 对将来 platform×panel
+                                       #     矩阵的任何变化免疫, 计数版每改一次
+                                       #     矩阵就要重想一遍 (鱼弟 8-30)
+                                       # ⚠️ 仍未经真数据检验: 1.05 是在"八份的
+                                       # requested 本应相同"这个推断上定的, 没量过。
+                                       # 若首跑只有它红而别的全绿, 先怀疑这个推断。
+
+truth:                                 # §2.7
+  oracle_power_thresholds: [0.5, 0.8, 0.9]
+  oracle_power_main: 0.8
+
+reads:
+  polya_length: 50                     # D3 (config param; sensitivity in mini-sim)
+  strand_forward_prob: 0.5             # cDNA 50/50 (§2.6)
+  qname_scheme: "{run}:{cell}:{hap}:{iso_ordinal}:{serial}"   # D4
+
+engines:
+  ont:    {name: nanosim,   profile: /scr1/users/xu3/singlecell/ase/giab_hg005/nanosim_model_sub_fq/hg005_cdna,   # (8-26 更正:
+                                             #   _fq 版含 base-quality 模型, 旧 model_sub 缺 --fastq 训练;
+                                             #   P4 fixture 198/198 = 100% verified, gate OPEN)
+           simulator: simulator.py,          # NanoSim CLI entrypoint on PATH (server conda env)
+           oversample: 1.25,                 # request n×this per batch: absorbs the model's
+                                             # unaligned fraction + per-read verify rejects
+                                             # (surplus is adapter-trimmed and audited)
+           threads: 16}                      # bulk realize_many 单次 invocation 的引擎线程数
+                                             # (8-27 pilot: per-invocation overhead ~50min 与
+                                             # read 数无关 → bulk 摊销; seed 本就不可信,
+                                             # 多线程无损失, raw 输出仍是复现锚)
+  pacbio: {name: isoseqsim, profile: {script: /home/xu3/lrgasp-simulation/src/isoseqsim/utilities/py_isoseqsim_simulate_reads_normal.py, c5: /home/xu3/lrgasp-simulation/src/isoseqsim/utilities/5_end_completeness.PacBio-Sequel.tab, c3: /home/xu3/lrgasp-simulation/src/isoseqsim/utilities/3_end_completeness.PacBio-Sequel.tab, es: 0.00046, ei: 0.00120, ed: 0.00075},   # stock Sequel 占位 (production 换 Revio C-route):
+           oversample: 1.1,                  #   {script: /home/xu3/lrgasp-simulation/src/isoseqsim/
+           threads: 16}                      # bulk realize_many 引擎进程数 (-p; 多进程下
+                                             # np.random 预 seed 失效, raw 输出为复现锚)
+                                             #        utilities/py_isoseqsim_simulate_reads_normal.py,
+                                             #    c5/c3: ⚠️ stock Sequel 占位 (utilities/{5,3}_end_
+                                             #        completeness.PacBio-Sequel.tab) — production 换
+                                             #        Revio C-route 表 (等 Iso-Seq SCOTCH assignment
+                                             #        → derive_completeness),
+                                             #    es: 0.00046, ei: 0.00120, ed: 0.00075}
+                                             # HG005 Iso-Seq rates FINAL (masked+BED, 已批);
+                                             # P4 fixture 200/200 = 100%, gate OPEN;
+                                             # binding needs `pip install edlib`
+
+platforms:                             # platform × panel matrix.
+  ont:    {panels: [R]}                # ⚠️ MUST AGREE WITH panels.mode: the arms
+                                       # listed here are the ones s05 will accept
+                                       # and the gate will expect. Under
+                                       # mode=natural this becomes [R]; nothing
+                                       # derives one from the other, because a
+                                       # mismatch is a real error (asking to
+                                       # deliver an arm the manifest never built)
+                                       # and deriving it would hide that.
+                                       # ⛔ Panel-P CUT 2026-08-30. 老板 (verbatim,
+                                       # relayed by yuyu):
+                                       #   "所以我觉得根本不需要 p arm 了。就是我们
+                                       #    sim 的 genes, ground truth 就是 fully
+                                       #    phasable 的。然而现实是还有这么老多
+                                       #    nonphasable, 全都是源自 noise, 都是从
+                                       #    005 学来的。"
+                                       #   "不需要重新抽样吧。这样也没不公平啊。"
+                                       # Deliverables 12 -> 8 (ONT F x4 + PacBio
+                                       # F x4). Steps 1-4 are unchanged and no
+                                       # gene is resampled: every method sees the
+                                       # same gene set, so keeping `n_unc >= 2`
+                                       # -- a criterion that existed for Panel-P
+                                       # -- favours nobody.
+                                       #
+                                       # ⚠️ TWO THINGS THIS ONE LINE NOW DOES,
+                                       # and they are not the same thing:
+                                       #   1. s05 will REFUSE --panel P. Correct
+                                       #      going forward; no new P run is
+                                       #      wanted.
+                                       #   2. the delivery gate stops EXPECTING
+                                       #      the four ONT Panel-P BAMs -- so if
+                                       #      they are left sitting in
+                                       #      deliverables/ it will call them
+                                       #      STRAY, and it is right to: "kept as
+                                       #      an archive" and "delivered" are
+                                       #      different states, and a directory
+                                       #      that mixes them cannot be checked
+                                       #      against anything. Move them out
+                                       #      (e.g. paired_v2/archive_panel_p/)
+                                       #      rather than teaching the gate to
+                                       #      ignore files.
+                                       #
+                                       # cell 视图仅 ONT (决议③) still stands but
+                                       # is moot while mixtures are on hold.
+  # pacbio: SHELVED 2026-08-30. 老板 (verbatim): "pacbio 都不需要了我感觉。因为
+  # 我们跑了四个平台了都。主要攻克 ont 吧现在。之后再说 pacbio。" Commented out
+  # rather than deleted -- the block is three words and the decision is explicitly
+  # "之后再说". Deliverables are 4 = 4 runs x ONT.
+  # pacbio: {panels: [F]}
+alignment:                             # per-platform templates (design 第十五轮);
+  minimap2_cmd:                        # both NO -uf (R3 #6)
+    ont: "minimap2 -ax splice -t {threads} {ref} {reads}"
+    pacbio: "minimap2 -ax splice:hq -t {threads} {ref} {reads}"
+
+tags:                                  # D1/D2
+  cell_tag: CB
+  umi_tag: UB
+
+diagnostic_gate:                       # S6b — ⚠️ WITHDRAWN 2026-08-30 (老板)
+                                       # 这一段不再被任何东西执行。保留为记档:
+                                       # 撤销理由 = design 本身就保证像 real
+                                       # data, 与其在输出上加闸问"像不像", 不如
+                                       # 把生成的刻度定对。⚠️ 深度刻度 4000→1000
+                                       # 【不】随之撤销 —— 它是生成层修正, 正是
+                                       # 让那句话成立的那一步。
+                                       # (原注: Codex #10 + Codex-R SF9)
+  # Quantitative pass criteria; thresholds are PROVISIONAL until frozen at pilot
+  # approval (ROADMAP §2 PILOT RULE). Each metric: simulated vs reference summary.
+  # reference_dataset (prose) SUPERSEDED 2026-08-30 by the pinned `reference`
+  # block below. Kept for provenance: the reference IS the PBMC sample7/8 SCOTCH
+  # gene count matrices, now pinned to derived per-cell/per-gene CSVs {path,md5,
+  # column} so no program has to resolve a sentence (老板: use latest PBMC).
+  reference_dataset_superseded: "PBMC sample7/8 v1 matrices"
+  reference_pooling: pooled              # sim draws ℓ_c pooled over both donors (design §2.2);
+                                         # each reference is s7 CSV + s8 CSV (comma-sep, values concatenated)
+  max_absent_share: 0.20                 # F10.2 upper bound on 996-gene absence in real matrix;
+                                         # PROVISIONAL, value set by @yuyu 2026-08-30. Actual absent = 1/996 = 0.001.
+  # Reference distributions computed by baizhantang 2026-08-30 from the latest
+  # PBMC SCOTCH gene count matrix (adata_gene_20_0; logged in
+  # revision/results/sim_parameters/calibration_summary.json §source_matrix),
+  # subset to the lc_per_cell QC barcodes (5701 s7 / 8226 s8). genes/zero_frac/
+  # reads_per_gene computed over the 996 sampled genes (matched to sim side);
+  # reads_per_cell = lc_per_cell total. @snow to verify wiring (掌柜 task #3).
+  reference:
+    reads_per_cell:
+      path: "revision/results/sim_parameters/lc_per_cell_sample7.csv, revision/results/sim_parameters/lc_per_cell_sample8.csv"
+      md5:  "346371cc495f686cc4498f5f33b04637, d670fd764b252143d83d4df49173c0ff"
+      column: total_counts
+    genes_per_cell:
+      path: "revision/results/sim_parameters/s06b_reference/genes_per_cell_sample7.csv, revision/results/sim_parameters/s06b_reference/genes_per_cell_sample8.csv"
+      md5:  "c1e1e4396a76858875c043ba7016479c, 9bd9e510b1b66e5f3d6e0186644de22e"
+      column: n_genes
+    zero_fraction_per_cell:
+      path: "revision/results/sim_parameters/s06b_reference/zero_fraction_per_cell_sample7.csv, revision/results/sim_parameters/s06b_reference/zero_fraction_per_cell_sample8.csv"
+      md5:  "6dd731104eab541353bb36cd16563cc5, 87d8420ca9485646534a84dcd9f574a9"
+      column: zero_fraction
+      gene_list_size: 996                # F10.2: zero_fraction denominator = sampled gene set
+      genes_absent: 1                    # of 996, 1 not present in the PBMC matrix (both samples)
+    reads_per_gene:
+      path: "revision/results/sim_parameters/s06b_reference/reads_per_gene_sample7.csv, revision/results/sim_parameters/s06b_reference/reads_per_gene_sample8.csv"
+      md5:  "282b7658bca55be7c2c7e2028ec179d3, 5be060d51a4307dc5ace4b245951aaef"
+      column: reads
+  metrics:
+    reads_per_cell:       {stat: median_ratio, tol: 0.25, report_only: true}
+                          # 🟢 移出 pass_rule, 降为报告项 (yuyu 2026-08-30).
+                          # 理由 = F10.1 本身: scaling_factor 就是标定去打
+                          # scaling_target_reads_per_cell 的, 所以这一项测的是
+                          # "旋钮拧到我们设定的值了吗", 不是"仿真像不像"。实测
+                          # 佐证: target 4000 vs 全转录组参照 3841 -> 偏差 0.04,
+                          # 一个由构造保证的漂亮绿灯 (snow 8-30 算)。
+                          # ⚠️ 仍然报, 并要与"由校准方式推导出的预期比值"并排:
+                          # 中位数校准 + per-cell 求和 => 预期 >1, 量级约 2x。
+                          # 实测若不是那个量级, 说明中位校准没生效或求和构成
+                          # 与设想不同 —— 两个都是真发现。
+                          # expected_ratio: <@yuyu 推导后填, 我不代填>
+                          # ⚠️ 参照仍需换成 996 基因限制版 (465/415, 展堂) —
+                          #    现用的是全转录组量, 与其余三项不同口径。
+    genes_per_cell:       {stat: median_ratio, tol: 0.25}
+    zero_fraction_per_cell: {stat: abs_diff,   tol: 0.05}
+    reads_per_gene:       {stat: [median_ratio, q50_q90_ratio],
+                           tol: {median_ratio: 0.30, q50_q90_ratio: 0.30}}
+    # phasable_reads_per_gene: REMOVED (老板 2026-08-30). Not "deferred" —
+    # it does not belong in this gate. Phasability is a factor we MANIPULATE:
+    # Panel-F / Panel-P are its two levels, exactly as a10/a30/a50 are α's, and
+    # t ~ U(0.1,0.9) sets it per gene. Requiring a factor we deliberately set to
+    # chosen levels to match an observed distribution contradicts the design —
+    # matching would mean the panel construction had not taken effect. And the
+    # real-side quantity needs no reference built for it: how many reads are
+    # unphasable in real data is already a LongAllele output.
+  pass_rule: all_metrics_within_tol
+
+scaling_test:                          # Codex-R2 SF5 (approximate shape invariance)
+  spearman_min: 0.99
+  quantile_dev_max: 0.02
+
+mixtures:                              # ⛔ ON HOLD 2026-08-30 — NOTHING IN THIS
+                                       # BLOCK IS TO BE PRODUCED.
+                                       #
+                                       # 老板 2026-08-30 (verbatim):
+                                       #   "不均衡砍了。我也不能什么都做啊。"
+                                       #   "cell 这个我们之后还得单独讨论设计。
+                                       #    目前专注于前面 bulk。"
+                                       #
+                                       # Scope of the current sim = the bulk
+                                       # side: variant calling / phasing / ASE /
+                                       # ASTU at the GENE level. Deliverables are
+                                       # the 12 primaries only; the 8 mixture
+                                       # BAMs are not produced and per-CT
+                                       # evaluation is not run.
+                                       #
+                                       # The `unbalanced` recipe is DELETED, not
+                                       # held: 老板 cut it by name. The remaining
+                                       # recipes are kept on file for the design
+                                       # round she asked for.
+                                       #
+                                       # on_hold is read by
+                                       # tools/check_deliverables.py, which
+                                       # refuses to expect mixture deliverables
+                                       # while it is true. Marking this "on hold"
+                                       # in the design alone would not stop a
+                                       # full run from producing the 8 BAMs --
+                                       # a document is not a guard (yuyu).
+  on_hold: true
+  # §2.5 (Q2 老板: both arms; Q3 yuyu: const_null no-merge)
+  arms: [full, part]                   # ⚠️ INCONSISTENT WITH platforms SINCE
+                                       # 2026-08-30 and left that way on purpose:
+                                       # `part` maps to Panel-P, which 老板 cut,
+                                       # so ONT's matrix no longer carries it.
+                                       # check_deliverables refuses this pairing
+                                       # loudly rather than emitting an
+                                       # impossible name -- which is the right
+                                       # behaviour and the reason it is safe to
+                                       # leave. Whether the cell view keeps a
+                                       # two-arm shape at all is part of the
+                                       # design round 老板 asked for, so it is
+                                       # not settled here by a config edit.
+                                       # explicit BOTH-arms dimension (yuyu advisory #2
+                                       # — S8 must iterate this, never hardcode);
+                                       # full = headline, part = robustness secondary
+  platforms: [ont]                     # 老板 2026-08-30 (verbatim, asked by 掌柜):
+                                       #   "细胞视图只做 ONT，这个是我说的。
+                                       #    bulk 做两个。"
+                                       # — her decision, and it splits by view:
+                                       # cell view = ONT only, bulk = both
+                                       # platforms (the 12 primaries already
+                                       # include PacBio F, unaffected).
+                                       #
+                                       # I had recorded the opposite an hour
+                                       # earlier ("我没拍只做ont，我说优先ont")
+                                       # and that note is WITHDRAWN. Both are her
+                                       # words; the difference is that I asked
+                                       # "did you rule ONT-only?" without saying
+                                       # WHICH view, so I got an answer about the
+                                       # project as a whole. 掌柜 named the cell
+                                       # view and got the specific answer.
+                                       # An unscoped question returns an unscoped
+                                       # answer, and it looks just as verbatim.
+  recipes:                             # ⛔ NOT PRODUCED (see on_hold above). Kept on
+                                       # file for the design round 老板 asked for.
+                                       # 老板 2026-08-30: 5000 per CT -> 10,000 per
+                                       # mixture; each balanced recipe uses ALL of
+                                       # its run's cells (was half).
+    ctase_mid:    {ct1: {run: a30, n: 5000}, ct2: {run: a50, n: 5000}}
+    ctase_strong: {ct1: {run: a10, n: 5000}, ct2: {run: a50, n: 5000}}
+    ctastu:       {ct1: {run: a50, n: 5000}, ct2: {run: dnull, n: 5000}}
+  const_null_runs: [a10, a30, a50, dnull]   # label tables only, a50 = headline
+
+benchmark:                             # S9 (design 第十一轮 — classifier 2×2)
+  # ⚠️ SCOTCH mode for ALL sim runs: ANNOTATION-ONLY —
+  # 老板 2026-08-30 (verbatim, asked directly): "scotch那个事情你可以问我。是我拍的。"
+  # — settled. It had been carrying "老板 2026-08-25 ratified" with no words on
+  # file; the words are now on file. Asked rather than passed around: 老板
+  # 2026-08-30, "影响推进的决策问我，不是你们在那里击鼓传花互相问".
+  # run with `--update_gtf_off` (annotation built purely from the GTF; NO BAM-driven
+  # novel gene/exon discovery). Rationale: sim reads are generated from known
+  # annotated isoforms, so BAM-driven novel calls are pure artifacts AND are
+  # per-run data-dependent — per-run novel namespaces would make cross-run mixture
+  # merging produce CT-correlated isoform labels (spurious CT-ASTU in null
+  # recipes). With annotation-only mode all 16 primaries share one identical
+  # namespace → mixture SCOTCH outputs are validly DERIVED by subset+merge from
+  # primaries (no rerun; per-read assignment is read-local given the fixed
+  # annotation, and whole-cell subsetting preserves CBUMI dedup exactly).
+  scotch_mode: annotation_only         # flag: --update_gtf_off
+  scotch_mixture_outputs: derived      # subset+merge from primary outputs, no rerun
+  # ONT arm: every BAM gets TWO LongAllele configs → {sim,real}×{clf on,off} grid
+  # (classifier doubles as a real-artifact detector probing NanoSim's error profile).
+  # PacBio arm: single default config — the classifier matrix is ONT-only.
+  # 8-28 sync to yuyu's fire order (mailbox baizhantang-yuyu, 最终版点火清单;
+  # the order is authoritative, this block mirrors it):
+  #   - noclf main line does NOT wait for the classifier decision;
+  #   - the full clf arm is GATED on a Panel-F / alpha50 pilot (both configs,
+  #     calling P/R vs sim truth) — the simulator's error profile may make the
+  #     real-data classifier help or hurt, so it is not presumed;
+  #   - ASE + ASTU tests run FULLY ON for sim (no --skip_tests: that flag is a
+  #     real-data comp-time convention and would silently void S7/S9 scoring);
+  #   - phasing runs on the 8-27 defaults (signed init + guarded flip) — sim
+  #     must exercise the shipping algorithm, so do NOT pass --em_init
+  #     concurrence / --no_phase_flip.
+  longallele_ont_configs:
+    clf_on: "clf001 @ clf_hard_threshold 0.05 + clf_init (platform-matched: sim is
+      the NanoSim ONT-cDNA profile, so the real cdna classifier is the正配)"
+    clf_off: "statistical het-prob init, no classifier (main line, unblocked)"
+    clf_arm_gate: "Panel-F alpha50 pilot decides whether the 4-run clf arm runs"
+  longallele_pacbio_configs:
+    default: "single config (第十一轮: PacBio 不涉及 classifier matrix); Panel-F only,
+      scheduled after the ONT arm"
+
+paths:
+  truth_vcf: null                      # HG005 GIAB v4.2.1 (server; 底座第十二轮 —
+                                       # individual-agnostic key so the next base
+                                       # swap never renames it again)
+  reference_fasta: null                # GRCh38 (server)
+  annotation_gtf: null                 # GENCODE v32 (= 2020-A bundle) — 老板令
+                                       # 2026-08-25: v32 everywhere (SCOTCH 原厂默认
+                                       # + 老板原始 sim 同套; v39 曾跑偏已纠)
+  scotch_quant: null                   # HG002 SCOTCH quantification (p_g; server pre-work)

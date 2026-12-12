@@ -1,0 +1,12 @@
+# Pinned to the environment used to generate examples/pbmc_demo/expected_output.
+# Use these versions to reproduce the provided numerical outputs exactly;
+# other numerical-library versions may introduce minor floating-point differences.
+pysam==0.24.0
+numpy==2.4.6
+scipy==1.17.1
+pandas==2.3.3
+scikit-learn==1.9.0
+anndata==0.12.19
+statsmodels==0.14.6
+joblib==1.5.3
+xgboost==3.2.0

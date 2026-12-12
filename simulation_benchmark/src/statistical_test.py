@@ -1,0 +1,179 @@
+import os
+import sys
+script_dir = os.path.dirname(__file__)
+module_dir = os.path.join(script_dir,'..')
+sys.path.insert(0, module_dir)
+from src.inference import *
+import numpy as np
+from scipy.optimize import minimize_scalar
+
+
+# This marginalizes over I (per-read allele) and Z (per-SNV marker indicator) with priors alpha and h_m, respectively.
+def observed_loglikelihood(df_r, df_pi, alpha, h_A, h_m, tiny=1e-300, kept_mask = None):
+    if kept_mask is None:
+        kept_mask = np.ones(df_r.shape[1], dtype=bool)
+    h_A = np.asarray(h_A, float)
+    h_m = np.asarray(h_m, float)
+    df_r_reduced = df_r.loc[:, kept_mask]
+    df_pi_reduced = df_pi.loc[:, kept_mask]
+    h_A_reduced = h_A[kept_mask]
+    h_m_reduced = h_m[kept_mask]
+    prepared = prepare_em_inputs(df_r_reduced, df_pi_reduced)
+    r = prepared['r_array']
+    pi = prepared['pi_array']
+    valid_mask = prepared['valid_mask']
+    noise_probs = prepared['noise_probs']
+    N, M = r.shape
+    emit_I1, emit_I0 = emission_probs(r, pi, h_A_reduced, valid_mask)
+    prob_I1 = h_m_reduced[None, :] * emit_I1 + (1.0 - h_m_reduced[None, :]) * noise_probs
+    prob_I0 = h_m_reduced[None, :] * emit_I0 + (1.0 - h_m_reduced[None, :]) * noise_probs
+
+    log_I1 = np.zeros((N, M), dtype=float)
+    log_I1[valid_mask] = np.log(np.maximum(prob_I1[valid_mask], tiny))
+    log_I0 = np.zeros((N, M), dtype=float)
+    log_I0[valid_mask] = np.log(np.maximum(prob_I0[valid_mask], tiny))
+
+    logLi_I1 = log_I1.sum(axis=1)
+    logLi_I0 = log_I0.sum(axis=1)
+    la, lb = np.log(np.clip(alpha, tiny, 1.0)), np.log(np.clip(1.0 - alpha, tiny, 1.0))
+    m = np.maximum(la + logLi_I1, lb + logLi_I0)
+    ll = m + np.log(np.exp(la + logLi_I1 - m) + np.exp(lb + logLi_I0 - m))
+    return float(np.sum(ll))
+
+
+# EM fit with alpha fixed at alpha_fixed
+def run_em_fixed_alpha(df_r, df_pi, max_iter=30, tol=1e-3, verbose=True, seed = None, alpha_fixed=0.5,
+           heterozygous_priors = (0.4, 0.2, 0.4), heterozygous_coverage_factor = 1, kept_mask = None,
+           h_m_init = None, h_A_init = None,
+           het_beta = None, shrink_denominator = 'gene_reads'):
+    N0, M0 = df_r.shape
+    if kept_mask is None:
+        kept_mask = np.ones(M0, dtype=bool)
+    # Initialize
+    alpha = alpha_fixed
+    if h_A_init is not None:
+        h_A_full = np.asarray(h_A_init, dtype=float).reshape(-1)
+        if h_A_full.shape[0] != M0:
+            raise ValueError(f"h_A_init length {h_A_full.shape[0]} does not match "
+                             f"number of SNVs {M0}.")
+        if not np.isfinite(h_A_full).all():
+            raise ValueError("h_A_init contains non-finite values")
+        h_A_full = h_A_full.copy()
+    else:
+        h_A_full = np.array(concurrence_to_haplo_init(df_r, seed)) if M0 > 1 else np.ones([1])
+    # NUISANCE START POINTS. 老板 2026-09-01:「hm init 应该相同啊」.
+    #
+    # The two fits differ in exactly ONE free parameter (alpha) -- h_m and h_A
+    # are estimated in BOTH, which is what makes Wilks' 1 df the right count.
+    # But this fit used to start h_m from compute_P_het and h_A from the legacy
+    # concurrence initializer, whatever the alternative started from. The EM is
+    # not convex and h_m all zero is a genuine local optimum AND an absorbing
+    # state: with no marker there is no phasing signal to raise one. At low
+    # alpha the fixed-0.5 het model floors every site, so the null landed on "no
+    # markers at all" while the alternative did not -- measured on a
+    # SCAMP3-shaped gene, null h_m [0,0] vs alternative [1,1], lrt 1741, p = 0.
+    #
+    # ⚠️ WARM-STARTING IS NOT AUTOMATICALLY CONSERVATIVE (Codex 2026-09-01,
+    # correcting an earlier claim of mine). Two reasons: different starts reach
+    # different local optima, and this loop does not monotonically increase the
+    # REPORTED likelihood -- it stops on `delta_param < tol OR delta_q < tol`
+    # against Q_total_objective, which is not observed_loglikelihood. So a warm
+    # start can end LOWER than a cold one and inflate the statistic.
+    # ⇒ RESIDUAL RISK, deliberately accepted (老板 2026-09-01:「你就改起点」):
+    # we change the start only. Trying both starts and keeping the larger
+    # observed_loglikelihood would make it provably no worse than before, and is
+    # what a profile likelihood asks for (sup over nuisance) -- not done, so a
+    # gene can in principle come out with a LARGER statistic than it had. The
+    # failure this fixes (null collapsing to no-markers at low alpha) is
+    # systematic and one-directional; this residual is neither.
+    #
+    # h_A is warm-started too: alternative-converged h_m with legacy-initialised
+    # h_A is the worst of both, since it puts high marker weight on sites whose
+    # relative phase came from the weaker initializer. At alpha=0.5 the global
+    # orientation is irrelevant but the RELATIVE phase of the SNVs is not -- it
+    # sets the multi-SNV read likelihoods.
+    if h_m_init is not None:
+        _hm = np.asarray(h_m_init, dtype=float).reshape(-1)
+        if _hm.shape[0] != M0:
+            raise ValueError(f"h_m_init length {_hm.shape[0]} does not match "
+                             f"number of SNVs {M0}.")
+        if not np.isfinite(_hm).all():
+            raise ValueError("h_m_init contains non-finite values; they would "
+                             "reach the E-step as a NaN prior and turn every "
+                             "downstream number into NaN with no error")
+        # ⛔ NOT re-clipped. A supplied start is the value the ALTERNATIVE
+        # actually used, and clipping it here would make the two fits start from
+        # different numbers again -- which is the whole point of passing it
+        # (Codex 2026-09-01: run_em leaves the compute_P_het and results= paths
+        # unclipped, so exact 0/1 do occur and this clip silently broke the
+        # invariant on precisely those paths). If the alternative started at 0
+        # and collapses, the null collapsing identically is CORRECT symmetry;
+        # the bug was one side collapsing while the other did not.
+        h_m_full = _hm.copy()
+    else:
+        h_m_full = np.array(compute_P_het(
+            df_r, df_pi, priors=heterozygous_priors,
+            coverage_factor=heterozygous_coverage_factor,
+            het_beta=het_beta, shrink_denominator=shrink_denominator))
+    df_r_reduced = df_r.loc[:, kept_mask]
+    df_pi_reduced = df_pi.loc[:, kept_mask]
+    h_m = h_m_full[kept_mask]
+    h_A = h_A_full[kept_mask]
+    N, M = df_r_reduced.shape
+    prepared = prepare_em_inputs(df_r_reduced, df_pi_reduced)
+    noise_probs = prepared['noise_probs']
+    prev_Q = float('inf')
+    iteration = 0
+    for iteration in range(max_iter):
+        if verbose:
+            print(f"\n--- Iteration {iteration + 1} ---")
+        # --- E-step ---
+        hat_I, hat_Z = e_step(
+            df_r_reduced, df_pi_reduced, alpha, h_A, h_m, noise_probs,
+            r_array=prepared['r_array'], pi_array=prepared['pi_array'],
+            valid_mask=prepared['valid_mask'])
+        # --- M-step ---
+        # update h^marker
+        h_m_new = np.array(hat_Z)
+        # Update h_A: vectorized bracketed-Newton (strike 2, 8-27 — same
+        # swap as run_em); scipy fallback for uncertified columns
+        h_A_new, _uncov = m_step_h_A_vectorized(
+            prepared['r_array'], prepared['pi_array'],
+            prepared['valid_mask'], hat_I, hat_Z, noise_probs, h_A)
+        for j in _uncov:
+            res = minimize_scalar(Qj_objective, bounds=(0.0, 1.0), method='bounded',
+                                  args=(j, df_r_reduced, df_pi_reduced, hat_I, hat_Z, noise_probs,
+                                        prepared['r_array'], prepared['pi_array'], prepared['snv_observed_indices']))
+            h_A_new[j] = res.x if res.success else h_A[j]
+        Q_total = Q_total_objective(
+            h_A_new, df_r_reduced, df_pi_reduced, hat_I, hat_Z, noise_probs,
+            prepared['r_array'], prepared['pi_array'], prepared['valid_mask'])
+        #convergence check
+        delta_param = max(np.max(np.abs(h_m - h_m_new)),np.max(np.abs(h_A - h_A_new)))
+        delta_q = abs(Q_total - prev_Q) if prev_Q is not None else float("inf")
+        if verbose:
+            print(f"Max parameter change: {float(delta_param):.6f}")
+            print(f"Q objective change:   {float(delta_q):.6f}")
+            print(f"Total Q:              {-float(Q_total):.6f}")
+        h_m, h_A, prev_Q = h_m_new, h_A_new, Q_total
+        if delta_param < tol or delta_q < tol:
+            if verbose:
+                print("Convergence reached.")
+            break
+    h_m_full = np.zeros(M0, dtype=float)  # 0.0 for masked
+    h_A_full = np.ones(M0, dtype=float) * 0.5  # 0.5 for masked
+    h_m_full[kept_mask] = h_m
+    h_A_full[kept_mask] = h_A
+    hat_Z_full_binary = np.zeros(M0, dtype=int)
+    hat_Z_full_binary[kept_mask] = (h_m > 0.5).astype(int)
+    hat_I_binary = (np.array(hat_I) > 0.5).astype(int)
+    return {"alpha": min(np.mean(hat_I), 1 - np.mean(hat_I)),
+            "h_A": h_A_full,"h_m": h_m_full,"hat_I": hat_I,
+            "hat_I_binary": hat_I_binary, "hat_Z_binary": hat_Z_full_binary,
+            # run_em_fixed_alpha does not drop reads, so this is all-True --
+            # but it must be PRESENT: guarded_switch_flip reads it, and a caller
+            # that hands this dict to the flip search otherwise dies with a
+            # KeyError per gene and the gene is skipped silently
+            # (that is exactly what happened, 2026-09-01).
+            "reads_keep_mask": np.ones(N0, dtype=bool),
+            "kept_mask": kept_mask,'iteration': iteration + 1}

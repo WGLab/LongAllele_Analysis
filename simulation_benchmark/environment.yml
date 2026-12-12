@@ -1,0 +1,25 @@
+name: longallele-reproduce
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - pysam
+  - pyarrow
+  - pyyaml
+  - scikit-learn
+  - anndata
+  - statsmodels
+  - joblib
+  - xgboost
+  - tqdm
+  - matplotlib
+  - minimap2
+  - samtools
+  - bcftools
+  - gffread
+  - htslib
+  - pytest

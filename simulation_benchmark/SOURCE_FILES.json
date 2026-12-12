@@ -1,0 +1,630 @@
+[
+  {
+    "file": "simulation/ROADMAP.md",
+    "sha256": "d64eee4a60fd261d577687b87c1294c7c3f2d9bce8eebb01d9329d2532ff2ee6"
+  },
+  {
+    "file": "simulation/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "simulation/archive/sim_config_pilot.yaml",
+    "sha256": "59a7a5614b66eeafea43ddebc13b9bd53081b05cb086f74b852a2686f9372f2f"
+  },
+  {
+    "file": "simulation/common/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "simulation/common/config.py",
+    "sha256": "6e79c65852f75ab3599149ec90e5bba68fae2b04083d636008e54af5c7d42f3a"
+  },
+  {
+    "file": "simulation/common/coords.py",
+    "sha256": "61412ec49c073d8c1e4fcd7edf191538d1c0a8c701b5c6464158d962ae5c12ee"
+  },
+  {
+    "file": "simulation/common/gtf.py",
+    "sha256": "9000a5f2fca8cfffec4e02c23c51c3ceb7fa719d0a5a90698b15c84c45b7c2d1"
+  },
+  {
+    "file": "simulation/common/io.py",
+    "sha256": "b8ab1953de256d9467bb66cd0b0099f2ce58db44ceb8dcf71d9447cf95c6eb1e"
+  },
+  {
+    "file": "simulation/common/provenance.py",
+    "sha256": "c4e7b5d1a5135a702e1d76da3e30038dd8d739cb4e937298fab7727524e1a7f3"
+  },
+  {
+    "file": "simulation/common/rng.py",
+    "sha256": "5918471df937287926d99e52128db9b9629873341bcb3897f67b61795a1d142f"
+  },
+  {
+    "file": "simulation/common/schemas.py",
+    "sha256": "2b13d4b4758b8af8de1cf6426c143b0ce102b5c0acdf5529a8ce4e80132a22c1"
+  },
+  {
+    "file": "simulation/common/version_stamp.py",
+    "sha256": "e19026bf0f51edca6791fbee3ec899f241f4075fcb3bbe108aebfa062f962e66"
+  },
+  {
+    "file": "simulation/rosters/cell_type_roster.csv",
+    "sha256": "bf45ff5d27308d412cbc3d9bb4d7284f14db7d1d524fef91250c745a1101b68c"
+  },
+  {
+    "file": "simulation/s01_build_diploid_genome.py",
+    "sha256": "60b7ca73e4586a575a79de366ecfd726171b9bc7a7cc188d179a0e9f6d7bdbd7"
+  },
+  {
+    "file": "simulation/s02_build_hap_transcriptome.py",
+    "sha256": "2f695ad429fa2e31f8dc1f407bbe585c9b47bb9917d63cf9ebdc0f13bea29aba"
+  },
+  {
+    "file": "simulation/s03_precompute.py",
+    "sha256": "350ce92700b9a3799a92e63f3ada9f41a0d0f95f67975f052d8c4d2db0123b0d"
+  },
+  {
+    "file": "simulation/s03_sample_genes.py",
+    "sha256": "10087cb173551e66fe292c18305af29ad9e1801e9b917a3f2b38dc729ce4b0a7"
+  },
+  {
+    "file": "simulation/s03c_make_celltype_roster.py",
+    "sha256": "4fdadff43c9d2fa5c29cc31c0b498227b5ea4cc2258b5fba11d8d686d0696299"
+  },
+  {
+    "file": "simulation/s04_generate_truth_manifest.py",
+    "sha256": "8ebadaa0dbfabaa9693968c6c3ebbe71a0460f77f9a6634b5321b0664396fe00"
+  },
+  {
+    "file": "simulation/s05_realize_reads.py",
+    "sha256": "0d0658910747794bd32658da1870a016992c8b24d8bcbb4304965b623d9fac18"
+  },
+  {
+    "file": "simulation/s06_align_and_tag.py",
+    "sha256": "b166e486e6c0434b461b27394bcb3fe909b2e59b68d779abb94b3420a860e2d8"
+  },
+  {
+    "file": "simulation/sim_config.yaml",
+    "sha256": "f84eec1647fe65a432ea0e1b35451d6f565082b536b73f55ac3065de47afed7e"
+  },
+  {
+    "file": "simulation/sim_config_actv.yaml",
+    "sha256": "b14fc176382aa82a0901cf48fd19a0de7810b9ca73d3241b0504be13bcbc5cb9"
+  },
+  {
+    "file": "simulation/sim_config_ase_scan.yaml",
+    "sha256": "55f0aeb6b0536f01e27c72ed5a1b3faffbf5ad51efcd516cc87a27b1b53575f4"
+  },
+  {
+    "file": "simulation/sim_config_astu.yaml",
+    "sha256": "e26b54fa2348acf268e24efa89a32852ebf33bee97ea7da3a0a7dcac8f2353a2"
+  },
+  {
+    "file": "simulation/sim_config_astu_s2.yaml",
+    "sha256": "bd8edc2aa8b254db113363c7238ac1e20cd95dce4520d282545b068d3124e329"
+  },
+  {
+    "file": "simulation/sim_config_astu_s3.yaml",
+    "sha256": "faf0a6fd8786c739a5e2c27abad38ddced56a2eba05a886aa2394a0c77d09354"
+  },
+  {
+    "file": "simulation/sim_config_astu_s4.yaml",
+    "sha256": "38c399ced55f5d53ed731f5a2838a89effa907e7335cb36eff4a8cf8a2d6c752"
+  },
+  {
+    "file": "simulation/sim_config_s2.yaml",
+    "sha256": "8d0790a0cfd0ec6ee53ae06f9cca8a175ffc87f5da7e8d6d6cfa79a2a24d3485"
+  },
+  {
+    "file": "simulation/sim_config_s3.yaml",
+    "sha256": "5de885c6138c65042a4fe8830bacbe9ab85c115925f9f163a347efaf8a512206"
+  },
+  {
+    "file": "simulation/sim_config_s4.yaml",
+    "sha256": "a13eabe3694c29966ceb9ab2a732037a4edb4d8ceb639b1d3e8c343c68419dc3"
+  },
+  {
+    "file": "simulation/tests/fixtures/bcftools_1.19/BCFTOOLS_VERSION.txt",
+    "sha256": "a9a676fe5c159162f9f79b02c6d08616d97c38ecfa1cfce57a84a8151525ecc8"
+  },
+  {
+    "file": "simulation/tests/fixtures/bcftools_1.19/h1.chain",
+    "sha256": "17c03548e3291ca667d87f4c12b26fd208b5d6354bc8990127cc4dcc7a3c8d93"
+  },
+  {
+    "file": "simulation/tests/fixtures/bcftools_1.19/h2.chain",
+    "sha256": "4bdac1abadbea74698819c56999a5be1ce4b23852b875c48fa88dc82ed63efcf"
+  },
+  {
+    "file": "simulation/tests/fixtures/bcftools_1.19/hap1.fa",
+    "sha256": "013b19723257d11645f605c7e53e550222df99624096fd02800209e8b2032041"
+  },
+  {
+    "file": "simulation/tests/fixtures/bcftools_1.19/hap2.fa",
+    "sha256": "3223e57cc55de34b9f7f13effac12c3a22bd796debad7e81c7d69eebe65027d9"
+  },
+  {
+    "file": "simulation/tests/fixtures/bcftools_1.19/mini.vcf.gz",
+    "sha256": "cd21d4b42807e638eaac3717b5006ffa295f49b379c58cae21f9073f406be8b2"
+  },
+  {
+    "file": "simulation/tests/fixtures/bcftools_1.19/mini.vcf.gz.tbi",
+    "sha256": "840e0a0f3eafbc3de1a56d2925c35099ee6b65462601d8726bc94ddd92b38007"
+  },
+  {
+    "file": "simulation/tests/fixtures/bcftools_1.19/ref.fa",
+    "sha256": "c6884b42c4f27f77b3f137787320490eb8633275608311e94cb29475db6c0c6b"
+  },
+  {
+    "file": "simulation/tests/fixtures/bcftools_1.19/ref.fa.fai",
+    "sha256": "af8170a41e253a3733ef44489041af32e49fd8b7ee339a21ebd927ef059fcdd0"
+  },
+  {
+    "file": "simulation/tests/fixtures/isoseqsim_real/sim_reads.fa",
+    "sha256": "cbb29a83ab5e77a7633078a165ee3a7a51ab3d2095dc409fa606782204f385f5"
+  },
+  {
+    "file": "simulation/tests/fixtures/isoseqsim_real/template.fa",
+    "sha256": "c6be16aba4fdf304266563d117c1dc2dc35acdc59d5c46c70f968f14937efaa6"
+  },
+  {
+    "file": "simulation/tests/fixtures/nanosim_real/sim_aligned_error_profile",
+    "sha256": "a92ddb738705dfdcebf57cc9661bb9cd0deb9913a70c8ebb7bd11d2a528c8a3c"
+  },
+  {
+    "file": "simulation/tests/fixtures/nanosim_real/sim_aligned_reads.fastq",
+    "sha256": "2bed9acf7732691b33f39763aa5896e9cf85d3ff5570dc8d2d3cb0eafdcef6c9"
+  },
+  {
+    "file": "simulation/tests/fixtures/nanosim_real/sim_unaligned_reads.fastq",
+    "sha256": "33d66cb41bd2712b20d0fc630e9570fa8adaf81161b9c3bb5deeea1d65a3f7e6"
+  },
+  {
+    "file": "simulation/tests/fixtures/nanosim_real/template.fa",
+    "sha256": "c6be16aba4fdf304266563d117c1dc2dc35acdc59d5c46c70f968f14937efaa6"
+  },
+  {
+    "file": "simulation/tests/test_actv_arm.py",
+    "sha256": "bd20fcd54a595746ac15f494cada84ffb9ddd8046a84fdf7ee25d5766ba6c48c"
+  },
+  {
+    "file": "simulation/tests/test_actv_prereg.py",
+    "sha256": "9621d4f9e9481ff25889060edc910a59d905f20ab4aaf176c8968e0fcf6910c1"
+  },
+  {
+    "file": "simulation/tests/test_ase_alpha_scan.py",
+    "sha256": "9b2a9c5e9dbe66eb93653c42e0aac4b08d16878a2efb216f6dba89027bc2473f"
+  },
+  {
+    "file": "simulation/tests/test_ase_arm_unchanged.py",
+    "sha256": "08a4eaf0a8b1734eeb1de29918e6c37154f70b5c6c0fbccf10ee6496499ba6b6"
+  },
+  {
+    "file": "simulation/tests/test_astu_arm.py",
+    "sha256": "9c5049f8f830143fbd80da1a34377b6cb27a01f330a16c469339696e95848278"
+  },
+  {
+    "file": "simulation/tests/test_astu_seams.py",
+    "sha256": "dc081bed4fd587366f416f2834ef1778ef4aa97f53e9f5292bec79fcb50eab3a"
+  },
+  {
+    "file": "simulation/tests/test_bcftools_fixture.py",
+    "sha256": "e98c5db8b63915d4089d86aa8a7924b4d085e103a8e75a0ce4074536a1464360"
+  },
+  {
+    "file": "simulation/tests/test_calib_replica_configs.py",
+    "sha256": "c81d6e7ee91c06cff5ebf96b8df1159c0c89d8e1017e1e919b3490a630dc1cc0"
+  },
+  {
+    "file": "simulation/tests/test_celltype_roster.py",
+    "sha256": "8a9fc96e10331e89e15253676d177d76c681e289755328a456e85f433c8aac26"
+  },
+  {
+    "file": "simulation/tests/test_check_deliverables.py",
+    "sha256": "913a39bdafea98df2174efee8eb5f6b5d4aa20e157b0010f7491af489ceed61a"
+  },
+  {
+    "file": "simulation/tests/test_check_paired_panels.py",
+    "sha256": "eb807a34cc8494b8c46b4431550568567e70f8fe2a6485ec35f24af41114b4bb"
+  },
+  {
+    "file": "simulation/tests/test_check_truth_mapping.py",
+    "sha256": "660e9c42bb1c03583e58b90cc8c76d8526c6c94e72d96daf57e806e2d2c68d5d"
+  },
+  {
+    "file": "simulation/tests/test_config_integrity.py",
+    "sha256": "b0c22ab13169b39c636ebe725ab167a4c815fa79eb37a76c7293493c1308b4ba"
+  },
+  {
+    "file": "simulation/tests/test_coords.py",
+    "sha256": "596e5abb3dd145593d0ad4dd3d6591576553670093cf263013036ff91c4788f6"
+  },
+  {
+    "file": "simulation/tests/test_derive_completeness.py",
+    "sha256": "5b4e4d6340ac8327acd9e2d6b29a998ffe336724ddddb08c02681651d8b68f81"
+  },
+  {
+    "file": "simulation/tests/test_gtf_variants.py",
+    "sha256": "a3e025c301e9d24fcaa1879766657be9c0ecf705715df60dcb04c88679a69d66"
+  },
+  {
+    "file": "simulation/tests/test_mark_engine_success.py",
+    "sha256": "5c7070aa3fbe5c5771c317c548b495cbfa294462272ff9095014189c0d31bd82"
+  },
+  {
+    "file": "simulation/tests/test_measure_both_hap_intersection.py",
+    "sha256": "5e3ec8b3f73c60bf11e84d2cf3cfa61cda47664e4eb681fe8b525ee979026a54"
+  },
+  {
+    "file": "simulation/tests/test_measure_markerless_molecules.py",
+    "sha256": "e7b8f04c165ff08e2b4b6750f536e912379c73205eac401ca480e49043afc9a9"
+  },
+  {
+    "file": "simulation/tests/test_natural_arm_knobs.py",
+    "sha256": "52a181b7af8889241846ac64842c07f9f4334933ee0b95fa57045b20ee8de175"
+  },
+  {
+    "file": "simulation/tests/test_rng_config.py",
+    "sha256": "3187f08640c44fdb353abc10bdaf5717d516e07b737dee3196606f03cad5ce43"
+  },
+  {
+    "file": "simulation/tests/test_s01_admission.py",
+    "sha256": "2551409f3969718a41c9ff3a76a3857b81add8debc968979a92b429db85ef80c"
+  },
+  {
+    "file": "simulation/tests/test_s02_synthetic.py",
+    "sha256": "8dba35502ae414dca0519caa53fb969e3146f50abbb217b6ae0f540cb04243d5"
+  },
+  {
+    "file": "simulation/tests/test_s03_precompute.py",
+    "sha256": "7fcac61e8f9e32e995e2d12224cdcc37d86e8261eac63ed89496ee777ddaeabb"
+  },
+  {
+    "file": "simulation/tests/test_s03_sample_genes.py",
+    "sha256": "f98a5abca82f2ae2858ffedfe7c4cc996afa12fd6804ce225a207dd0a7357879"
+  },
+  {
+    "file": "simulation/tests/test_s04_math_core.py",
+    "sha256": "5097a5758c4cbb30c978107e9a12edc7d2b171146db5f3483a8cc2ca839c9f00"
+  },
+  {
+    "file": "simulation/tests/test_s05_bulk.py",
+    "sha256": "8c06db2ad588408a9400605ef798ab26b0f04f89022772dc21b7f8ff2c3d1416"
+  },
+  {
+    "file": "simulation/tests/test_s05_door.py",
+    "sha256": "b620437494bf831eac3e074a2a0f735f443fabd286544de26bf6ea6fa6a287a6"
+  },
+  {
+    "file": "simulation/tests/test_s05_isoseqsim_driver.py",
+    "sha256": "411825fbe953ecc15a9e383a9d6c1f9749888356b540c2ee4111c18a653b02bb"
+  },
+  {
+    "file": "simulation/tests/test_s05_nanosim_driver.py",
+    "sha256": "880eec753ca3d54d0b25bf4a7c109f346535600a1ab3236a4365dbbf8f43d339"
+  },
+  {
+    "file": "simulation/tests/test_s05_resume.py",
+    "sha256": "0778d536253078aec3ced11d99d011625b602fbb159889af35557210a6fef9d9"
+  },
+  {
+    "file": "simulation/tests/test_s05_s06.py",
+    "sha256": "8bd8cbf60d884c6838faf882c4dc921fd28de41c2294ad6869bbf28b663cca8b"
+  },
+  {
+    "file": "simulation/tests/test_s06b_diagnostic_gate.py",
+    "sha256": "3331f476246dfdb88af9e8ecd02dcff9382529d2ea58bc6f02289fdca7521cd7"
+  },
+  {
+    "file": "simulation/tests/test_scotch_contig_guard.py",
+    "sha256": "052606d4551b176c9d64b3c556b4477c5ee300cc3c3754212147e57dec4629c4"
+  },
+  {
+    "file": "simulation/tests/test_split_by_celltype.py",
+    "sha256": "0b386f3348d7ddc8058662f6ec169cd38db9980787a8d9f767ea1f1f4d252ab9"
+  },
+  {
+    "file": "simulation/tests/test_truth_read_mapping.py",
+    "sha256": "86b453d6e1e2406f7f74176e67487b30b7c118633c9e03eccd54cb268017e265"
+  },
+  {
+    "file": "simulation/tests/test_version_stamp.py",
+    "sha256": "0824ea3b2a63068838892f951b237de2c52be6eee1cfd1d012104d597bfe72f0"
+  },
+  {
+    "file": "simulation/tools/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "simulation/tools/_derive_molecule_manifests.py",
+    "sha256": "802153fafd0a3d239fdaab370ec713f0a8d8c8de060a46bb2060813129af7cec"
+  },
+  {
+    "file": "simulation/tools/actv_prereg.py",
+    "sha256": "19d3f88c26db94b54d35cafb6178e67dd2d041bd43255b484473650269158fe7"
+  },
+  {
+    "file": "simulation/tools/check_astu_seams.py",
+    "sha256": "f9fe260cda2a1a1f78c72d2cdeea0c1a78d1456201ed47091c943901eec42bc3"
+  },
+  {
+    "file": "simulation/tools/check_deliverables.py",
+    "sha256": "e6bdabb23fc01dd4d1a1642875c7daed79047bf52f6bb977d69a20261810da63"
+  },
+  {
+    "file": "simulation/tools/check_paired_panels.py",
+    "sha256": "480f852a91c284f9bf1455a066aa9e44633ee1360de866a6554f7b2fe8f2b3c9"
+  },
+  {
+    "file": "simulation/tools/check_truth_mapping.py",
+    "sha256": "9bb8079d4ca510a6bc41db60429484adedb14625842c0891fec57c965e482491"
+  },
+  {
+    "file": "simulation/tools/derive_completeness.py",
+    "sha256": "fd7f74bf92f683f3326f09491caeda7cd681a4409a6ce4f0daf2343b5f74f7a4"
+  },
+  {
+    "file": "simulation/tools/make_calib_replica_configs.py",
+    "sha256": "27ada0263bef96e76b39a10d2b1820550ce2b0636fc7e1a5ab02d7daaabffe9e"
+  },
+  {
+    "file": "simulation/tools/make_truth_read_mapping.py",
+    "sha256": "595add598da6c73eaf47e84175ca6c49ab4bd53275504bd3ff5081a994a4e413"
+  },
+  {
+    "file": "simulation/tools/mark_engine_success.py",
+    "sha256": "477b33cf04491961ba5bb834c1473d45a35b27f5efcb2d7a6c68040583583006"
+  },
+  {
+    "file": "simulation/tools/measure_both_hap_intersection.py",
+    "sha256": "4b10f2890170d503f569f0fafa1ab9a6e42ce0ec387f93351ca34af25a48670c"
+  },
+  {
+    "file": "simulation/tools/measure_markerless_molecules.py",
+    "sha256": "178746f84683d816fb515a238d4a34e867d6f33f06ca531e40b47a29357a94a2"
+  },
+  {
+    "file": "simulation/tools/rna_editing_npz_to_bed.py",
+    "sha256": "b84c0499f1ab7c59068f9963ebda14cc4555c35da93dfcf358ed282e41e8677b"
+  },
+  {
+    "file": "simulation/tools/s05_door.py",
+    "sha256": "24be0ed50af384be0a9bc30045c5c40ccfb2890c1202e53e16febde456806beb"
+  },
+  {
+    "file": "simulation/tools/s06b_diagnostic_gate.py",
+    "sha256": "bc4c713ab833c496309761c92cf9bb5d61ccf35c2c0a87cf36bd7e051d0f8786"
+  },
+  {
+    "file": "simulation/tools/split_by_celltype.py",
+    "sha256": "7dc3a7242fb3cc322b6a735fcab3f77ed19fa1a170ff6506b78bc95b6d326c43"
+  },
+  {
+    "file": "simulation/tools/truthiso_runbook.md",
+    "sha256": "61b5ed393c0d90cfb60eadbc4dc8f4342334790dcef9f7fb77a3747abfc5d5dc"
+  },
+  {
+    "file": "src/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "src/backfill_isoform_extrap.py",
+    "sha256": "381a98b5a2e5ccb58c6d84324b728014257048a23b076873ecc583a9b5d55a53"
+  },
+  {
+    "file": "src/compat.py",
+    "sha256": "64cb17a0d4d9bb47e991627beaa53ac7d2a6ce591f60a0141c98591a0cce4260"
+  },
+  {
+    "file": "src/contract_check.py",
+    "sha256": "e3cb2fa37d51cd8fd8abfcb16a2d033746d1bc60c54b60adef0e44b9ed6f4018"
+  },
+  {
+    "file": "src/downstream.py",
+    "sha256": "5a192f99b7233d0a9a1fdd441b603699d71d7be94889d5955cbabdca3fc704b8"
+  },
+  {
+    "file": "src/generate_gene_hap_bam.py",
+    "sha256": "494bb6181edf0426f08b1475c3b8d972f26613b8b1bfc1f53217334ba848863c"
+  },
+  {
+    "file": "src/haplotyping.py",
+    "sha256": "e519e5aa7056967249531aeb69c0f5ab632bc2a423bd6ed872bffca66c6e3c6b"
+  },
+  {
+    "file": "src/inference.py",
+    "sha256": "460a1fbc9d498b6f6b257fe8f8883c6ea38df1ec772651055d4f2c77bb6f6137"
+  },
+  {
+    "file": "src/isoquant2longallele.py",
+    "sha256": "d246919d50183bb9e770fcb26937ce5050621c693cad90e1e956f8aa7256aef1"
+  },
+  {
+    "file": "src/light_upstream.py",
+    "sha256": "c00714d4bd7b51d838f9c2ea38c633d9650f895dd964cdbf30803237b198bce5"
+  },
+  {
+    "file": "src/longallele.py",
+    "sha256": "a0942caef2515bd6ae74f4990bf058165f64b877680f297d2cafcd957696ad2f"
+  },
+  {
+    "file": "src/models/README.md",
+    "sha256": "01a5c08e5fb459945c120f654eae0d3c337ca353846e3489f66fdbfe80d9a289"
+  },
+  {
+    "file": "src/models/archive/snv_classifier_drna_hg002_17feat.joblib",
+    "sha256": "dbbd904887d555101be827e634f7fea3f4e317c810857ada0e58a798fd6873d4"
+  },
+  {
+    "file": "src/models/archive/snv_classifier_hifi_hg002_17feat.joblib",
+    "sha256": "aa72ffda25d1573723c8b1fa6844f50e1f07f540ac326a4441fca81a4d8966f8"
+  },
+  {
+    "file": "src/models/archive/snv_classifier_masseq_hg002_17feat.joblib",
+    "sha256": "97220708ace4c85aa00b906b2d0bec9ac41b004c12246f8f3bec7a9d8d291aab"
+  },
+  {
+    "file": "src/models/archive/snv_classifier_ont_hg001_17feat.joblib",
+    "sha256": "c4eb43c36f5325befb20f8597e9bd82b448bd840b32f4b56fc569e3338bfc527"
+  },
+  {
+    "file": "src/models/archive/snv_classifier_ont_hg002_filtered_17feat.joblib",
+    "sha256": "960aa40167682c8c1d44c521ce6c918b1b399759297e5ec22dc480b9b551f210"
+  },
+  {
+    "file": "src/models/snv_classifier_hifi_isoseq_hg002_clfbeta_17feat.joblib",
+    "sha256": "a9843fb7ad6f63e8f0468685b5e49a564470615cd82879e3a248a9c9ba4a000a"
+  },
+  {
+    "file": "src/models/snv_classifier_hifi_isoseq_hg002_clfbeta_17feat.joblib.meta.json",
+    "sha256": "1820a6e7f5b00fe0947579faa590149f53bc8da6827f051fbd22fa96d4da2956"
+  },
+  {
+    "file": "src/models/snv_classifier_hifi_masseq_hg002_clfbeta_17feat.joblib",
+    "sha256": "f1500864cc8e573cc895434a437ee2b682b344e11414eb6dda9b7f2cd005c1a4"
+  },
+  {
+    "file": "src/models/snv_classifier_hifi_masseq_hg002_clfbeta_17feat.joblib.meta.json",
+    "sha256": "62198401814cf470bad6a7eb5ad95ade0d785bc29ee949622a40095faeafe5d1"
+  },
+  {
+    "file": "src/models/snv_classifier_ont_cdna_hg002_clfbeta_17feat.joblib",
+    "sha256": "500caafc79d1e15a9dbf0a6f60005f70333d7625900503ce3c7f9ba005f9ab6a"
+  },
+  {
+    "file": "src/models/snv_classifier_ont_cdna_hg002_clfbeta_17feat.joblib.meta.json",
+    "sha256": "05dcefa2f4b7ff31e5883a6c28a4b3552743dbc35ccb3209411d0f93bef6eeaa"
+  },
+  {
+    "file": "src/models/snv_classifier_ont_drna_hg002_clfbeta_17feat.joblib",
+    "sha256": "c94d91e7bcffc9b95a6bfa1e04cf810dc7961a74784cddc4432e8ebc136d7768"
+  },
+  {
+    "file": "src/models/snv_classifier_ont_drna_hg002_clfbeta_17feat.joblib.meta.json",
+    "sha256": "741b3cdb5c1375729e0511319de1e155d0c0bbe33712906f94f382fbc001a0c3"
+  },
+  {
+    "file": "src/rna_editing_hg38.npz",
+    "sha256": "d326c6b5f89ce8a85c09ef2788c9875712e6d09a77d4d073efe2a4362e6538eb"
+  },
+  {
+    "file": "src/statistical_test.py",
+    "sha256": "444550e0cd3b5b2cc159fb7e89237756a7da9c6263ba33fe5049f1a071d99b29"
+  },
+  {
+    "file": "src/utils.py",
+    "sha256": "0520512d7427ec2fc06a3f64bd842381f9b077f6a9af4c2175175811b79115d1"
+  },
+  {
+    "file": "src/variant_call.py",
+    "sha256": "8c3f4f1fb146d865ff5e50ca7993153eeb6406c4c7d59bc8b38a87cbf16c869d"
+  },
+  {
+    "file": "src/visualization.py",
+    "sha256": "db0f1da642e2cb4029e4d0838a4cc81478fe44334b7ff62436e34d3cb658c54d"
+  },
+  {
+    "file": "requirements.txt",
+    "sha256": "5d9d49e068ca83795a8630b0cf8a353a39db0466d1829af1408ab29a4c28d2c6"
+  },
+  {
+    "file": "LICENSE",
+    "sha256": "71857950d3c694df28235ad3993bc9455a5eddd0f1f6dc26cb6e824e4daad580"
+  },
+  {
+    "file": "inputs/isoform_counts.csv",
+    "sha256": "3bc45f425591f6ff417fb5f1dcdb76ce8901ac76b163dd4e9d536640836bb5ff"
+  },
+  {
+    "file": "inputs/depth_table.csv",
+    "sha256": "8874651440bf90139873bb82c288437276c599e3e85e1361b24d622dec4390c3"
+  },
+  {
+    "file": "scripts/build_s3_inputs.py",
+    "sha256": "57263c5b04affff5956f9ce7e8cca18c71ab2ea0cdc086388e443af33b3cf3e5"
+  },
+  {
+    "file": "revision/specs/ASTU_ARM_IO_CONTRACT.md",
+    "sha256": "42dd64af8fb8c85de8cbec1ad942e4e90943f6d4c72a158192e89de323655818"
+  },
+  {
+    "file": "revision/design/ASTU_ARM_SPEC.md",
+    "sha256": "b0bad522d834eba33aeffdb9153194a9b9d444e888eb1e054d00904805c6957d"
+  },
+  {
+    "file": "revision/specs/ACTV_SIM_IO_CONTRACT.md",
+    "sha256": "24fd36104881676e7d24b591661162ec73050da9f66ca555c7effe6c9c00b463"
+  },
+  {
+    "file": "revision/specs/ACTV_SIM_DESIGN.md",
+    "sha256": "38264f01ceda11a9448c998ec6dc22fd7bb2966807b5bce39db9612f914947bc"
+  },
+  {
+    "file": "vendor/SCOTCH/src/.DS_Store",
+    "sha256": "d65165279105ca6773180500688df4bdc69a2c7b771752f0a46ef120b7fd8ec3"
+  },
+  {
+    "file": "vendor/SCOTCH/src/DTU.R",
+    "sha256": "6cf438f448da520c66b47d0bdcc470684174177e3c05b3910ccb647e43bb702c"
+  },
+  {
+    "file": "vendor/SCOTCH/src/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "file": "vendor/SCOTCH/src/annotation.py",
+    "sha256": "16dc188d620784953bf25bf9cc39560a69673342b86d2d28f9085dc6ebfae399"
+  },
+  {
+    "file": "vendor/SCOTCH/src/compatible.py",
+    "sha256": "9bdf9ed2a37b2b056e50259bc9f0e8808ef7217d4a61ae73e843346862f99fcc"
+  },
+  {
+    "file": "vendor/SCOTCH/src/count_matrix.py",
+    "sha256": "388b6dc1c2b2670cf6162a971079befc37fa5444f5084832cbb1822008d5be3c"
+  },
+  {
+    "file": "vendor/SCOTCH/src/gtf_utils.py",
+    "sha256": "2b0bbf4725671236d8bf422ae8bdf66d122c6694e667b78f6a5d8984baf5cd43"
+  },
+  {
+    "file": "vendor/SCOTCH/src/main_preprocessing.py",
+    "sha256": "2e05c4510f9644099ea8b052acb7db3bbcb7d83e87ed1b190dfc02afd6659838"
+  },
+  {
+    "file": "vendor/SCOTCH/src/preprocessing.py",
+    "sha256": "a7d131fd72087a615a49a17bc6c556d044fe5783e7a04fa3e1d5e5f2b2ba19dc"
+  },
+  {
+    "file": "vendor/SCOTCH/src/reference.py",
+    "sha256": "81df74d59f395550174b03a2f51637d2b6f62312afedf4e4320ff5b3f1097a52"
+  },
+  {
+    "file": "vendor/SCOTCH/src/run_pipeline.py",
+    "sha256": "73bd5727960feccb90ca01b4a1b3ab5eed7003389d65381ecd3ef3b6a66f6f1f"
+  },
+  {
+    "file": "vendor/SCOTCH/src/visualization.py",
+    "sha256": "5c35748e6dbd6099a619914ae26a1de39251ad23d29508b856fff5efe36488b5"
+  },
+  {
+    "file": "vendor/SCOTCH/data/geneStructureInformation.pkl",
+    "sha256": "cf47291366e0bea6aabe9944a12a8d9b046fdc68b49c420a9c6326decb022383"
+  },
+  {
+    "file": "vendor/SCOTCH/LICENSE",
+    "sha256": "b00fb6db1f08784625efd3fc9f8dce14a600289cc9c7041cad8cc57aa3d109bc"
+  },
+  {
+    "file": "vendor/SCOTCH/scotch.yml",
+    "sha256": "281d0dccc8a7f766f9be618df05dcca3106735b4e765427c7c16a11f6cb062e4"
+  },
+  {
+    "file": "docs/output_schema.md",
+    "sha256": "928eb134fd6004ec1e3c5acbb08c78385208ce9eb046dd4e6bf91df1c1077fd6"
+  },
+  {
+    "file": "research/scripts/hg005_benchmark/sim_retag_umi_acgt.py",
+    "sha256": "f0e7862f16f903ef0f3bafcce1829a2f3e50318dbde40817e883d1925e9ba8f4"
+  }
+]

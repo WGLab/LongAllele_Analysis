@@ -1,0 +1,31 @@
+{
+  "work_dir": "work",
+  "threads": 16,
+  "hg005_cdna_bam": "data/hg005_ont_cdna_pcs111.hg38.bam",
+  "reference_fasta": "data/refdata-gex-GRCh38-2020-A/fasta/genome.fa",
+  "annotation_gtf": "data/refdata-gex-GRCh38-2020-A/genes/genes.gtf",
+  "training_reference_fasta": "data/refdata-gex-GRCh38-GENCODE39/fasta/genome.fa",
+  "training_annotation_gtf": "data/refdata-gex-GRCh38-GENCODE39/genes/genes.gtf",
+  "truth_vcf": "data/HG005_GRCh38_1_22_v4.2.1_benchmark.vcf.gz",
+  "confident_bed": "data/HG005_GRCh38_1_22_v4.2.1_benchmark.bed",
+  "nanosim_simulator": "simulator.py",
+  "executables": {
+    "python": ["python"],
+    "nanosim_python": ["conda", "run", "--no-capture-output", "-n", "nanosim", "python"],
+    "read_analysis.py": ["conda", "run", "--no-capture-output", "-n", "nanosim", "read_analysis.py"],
+    "samtools": ["samtools"],
+    "minimap2": ["minimap2"],
+    "bcftools": ["bcftools"],
+    "gffread": ["gffread"],
+    "bgzip": ["bgzip"],
+    "tabix": ["tabix"],
+    "longcallR": ["longcallR"],
+    "run_clair3_rna": ["run_clair3_rna"],
+    "extractHAIRS": ["extractHAIRS"],
+    "HAPCUT2": ["HAPCUT2"],
+    "isolaser_extract_exon_parts": ["conda", "run", "--no-capture-output", "-n", "isolaser", "isolaser_extract_exon_parts"],
+    "isolaser_annotate": ["conda", "run", "--no-capture-output", "-n", "isolaser", "isolaser_annotate"],
+    "isolaser": ["conda", "run", "--no-capture-output", "-n", "isolaser", "isolaser"],
+    "isolaser_filter": ["conda", "run", "--no-capture-output", "-n", "isolaser", "isolaser_filter"]
+  }
+}
