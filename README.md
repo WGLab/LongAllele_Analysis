@@ -26,3 +26,7 @@ cd simulation_benchmark
 python run.py check
 python run.py all --arm ase
 ```
+
+## SNV classifier
+
+[Classifier training code](classifier_training/) includes feature extraction, GIAB labels, and the XGBoost model used for platform-specific SNV filtering.
